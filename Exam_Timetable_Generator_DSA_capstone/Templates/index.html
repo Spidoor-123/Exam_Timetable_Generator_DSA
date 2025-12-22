@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dynamic Timetable Scheduler</title>
+    
+    <!-- Google Fonts: Poppins -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+    <!-- Font Awesome for Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <!-- Your Stylesheet -->
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body>
+
+    <header class="app-header">
+        <div class="logo">
+            <i class="fa-solid fa-calendar-alt"></i>
+            <h1>Timetable Scheduler</h1>
+        </div>
+    </header>
+<center>
+    <main class="main-content">
+        <div class="form-card">
+            <h2><i class="fa-solid fa-upload"></i> Upload Data</h2>
+            <form id="upload-form">
+                <!-- File Input for Batches -->
+                <div class="file-input-wrapper">
+                    <input type="file" id="batches-file" name="batches_file" class="file-input" accept=".csv" required>
+                    <label for="batches-file" class="file-label">
+                        <i class="fa-solid fa-users-rectangle"></i>
+                        <span>Select Batches CSV</span>
+                    </label>
+                    <span class="file-name" id="batches-file-name">No file chosen</span>
+                </div>
+
+                <!-- File Input for Courses -->
+                <div class="file-input-wrapper">
+                    <input type="file" id="courses-file" name="courses_file" class="file-input" accept=".csv" required>
+                    <label for="courses-file" class="file-label">
+                        <i class="fa-solid fa-book-open"></i>
+                        <span>Select Courses CSV</span>
+                    </label>
+                    <span class="file-name" id="courses-file-name">No file chosen</span>
+                </div>
+
+                <button type="submit" class="generate-btn">
+                    <i class="fa-solid fa-bolt"></i> Generate Schedule
+                </button>
+            </form>
+        </div>
+    </center>
+        <div class="results-area">
+            <div id="loading" class="hidden">
+                <div class="spinner"></div>
+                <p>Generating your schedule...</p>
+            </div>
+            <div id="error-message" class="hidden"></div>
+            
+            <div id="results-container" class="hidden">
+                <h2><i class="fa-solid fa-table-list"></i> Generated Timetable</h2>
+                <div class="table-wrapper">
+                    <table id="timetable-table">
+                        <!-- Table will be dynamically inserted here -->
+                    </table>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <footer class="app-footer">
+        <p>Dynamic Timetable Generator | BY SUJAY KRISHNA K C</p>
+    </footer>
+
+    <script src="{{ url_for('static', filename='js/script.js') }}"></script>
+</body>
+</html>
